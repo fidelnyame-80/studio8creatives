@@ -1,8 +1,5 @@
 export const images = {
-  // Drop the incoming Studio8 Creatives logo asset into /public/images/
-  // and point `logo` to its path (e.g. "/images/studio8-logo.svg").
-  // When `logo` is null, Navbar and Footer render the typographic wordmark.
-  logo: null,
+  logo: "/images/studio8creatives-logo.png",
   about: "/images/designs7.webp",
   brandingCard: "/images/branding.webp",
   webDesignCard: "/images/webDesign.webp",

@@ -108,7 +108,7 @@ export default function Hero() {
               data-hero-line
               className="block font-condensed text-[clamp(3.25rem,11vw,9.25rem)] font-bold uppercase leading-[0.94] tracking-[-0.03em]"
             >
-              studio8creatives
+              <span>studio</span><span className="text-[#ece7dc]">8</span><span>creatives</span>
             </span>
           </span>
 

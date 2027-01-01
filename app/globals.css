@@ -29,6 +29,8 @@
 }
 
 :root {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --obsidian: #0a0a0a;
   --obsidian-soft: #121212;
   --bone: #ece7dc;

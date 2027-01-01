@@ -1,38 +1,30 @@
 import type { Metadata } from "next";
-import {
-  Geist_Mono,
-  Instrument_Serif,
-  Oswald,
-  Space_Grotesk,
-} from "next/font/google";
+import localFont from "next/font/local";
 import SmoothScroll from "@/components/SmoothScroll";
 import Preloader from "@/components/Preloader";
 import { site } from "@/constants/site";
 import "./globals.css";
 
-const oswald = Oswald({
+const oswald = localFont({
+  src: "../public/fonts/Oswald-Variable.ttf",
   variable: "--font-condensed",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "200 700",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const instrumentSerif = Instrument_Serif({
+const instrumentSerif = localFont({
+  src: [
+    {
+      path: "../public/fonts/InstrumentSerif-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/InstrumentSerif-Italic.ttf",
+      weight: "400",
+      style: "italic",
+    },
+  ],
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -56,8 +48,8 @@ export const metadata: Metadata = {
     description: site.description,
   },
   icons: {
-    // Swap to final studio8creatives favicon once delivered.
-    icon: "/images/designs7.webp",
+    icon: "/images/studio8creatives-logo.png",
+    apple: "/images/studio8creatives-logo.png",
   },
 };
 
@@ -88,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${oswald.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full`}
+      className={`${oswald.variable} ${instrumentSerif.variable} h-full`}
     >
       <head>
         <script

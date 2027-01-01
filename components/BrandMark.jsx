@@ -9,8 +9,8 @@ export default function BrandMark({ tone = "light" }) {
         src={images.logo}
         alt={site.name}
         width={136}
-        height={32}
-        className="h-7 w-auto object-contain"
+        height={136}
+        className="h-10 w-auto object-contain"
         priority
       />
     );
@@ -23,7 +23,7 @@ export default function BrandMark({ tone = "light" }) {
     <span
       className={`inline-flex items-baseline font-condensed text-[21px] font-bold lowercase leading-none tracking-[-0.01em] select-none ${inkClass}`}
     >
-      studio<span className="text-[#e11d13] tabular-nums">{site.wordmarkNumber}</span>creatives
+      studio<span className="tabular-nums">{site.wordmarkNumber}</span>creatives
     </span>
   );
 }

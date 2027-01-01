@@ -4,7 +4,7 @@ Flagship multi-page creative studio site for **studio8creatives** (Accra, Ghana)
 
 ## Palette & Typography
 - Obsidian `#0A0A0A` / Warm Bone `#ECE7DC` / Signal Red `#E11D13`
-- **Barlow Condensed** (`600, 700, 800`) + **Instrument Serif** (`400`, normal/italic) + **Satoshi** body + **Geist Mono** (indices/specs only)
+- **Oswald** (variable weight) + **Instrument Serif** (`400`, normal/italic), bundled under their SIL Open Font Licenses in `public/fonts/`
 
 ## Motion Architecture (`lib/gsap.ts`)
 - `SmoothScroll.jsx`: Lenis smooth scroll synced with `ScrollTrigger.update` and `gsap.ticker.lagSmoothing(0)`.

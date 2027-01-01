@@ -91,7 +91,7 @@ export default function Preloader() {
           ref={markRef}
           className="font-condensed text-3xl font-bold uppercase tracking-[0.01em] sm:text-5xl"
         >
-          studio<span className="text-[#e11d13] tabular-nums">8</span>creatives
+          studio<span className="tabular-nums">8</span>creatives
         </div>
       </div>
       <div className="mt-5 h-px w-48 overflow-hidden bg-[#ece7dc]/15 sm:w-64">
