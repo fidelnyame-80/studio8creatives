@@ -28,7 +28,6 @@ export default function Hero() {
     ensureGsapPlugins();
 
     const ctx = gsap.context(() => {
-      // Masked slide-up entrance — never traps text at opacity: 0
       gsap.from("[data-hero-line]", {
         yPercent: 105,
         duration: 0.92,
@@ -45,7 +44,6 @@ export default function Hero() {
         clearProps: "transform",
       });
 
-      // Scrubbed parallax + depth scale on the hero editorial visual
       gsap.to(imgWrapRef.current, {
         yPercent: 14,
         scale: 1.07,
@@ -67,10 +65,10 @@ export default function Hero() {
       ref={sectionRef}
       className="editorial-grain relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#0a0a0a] text-[#ece7dc]"
     >
-      {/* Full-bleed dark editorial visual biased right with crisp scroll depth */}
+      {/* Full-bleed dark editorial visual biased right with scrubbed depth */}
       <div
         ref={imgWrapRef}
-        className="pointer-events-none absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[58%]"
+        className="pointer-events-none absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[62%]"
       >
         <div ref={mediaRef} className="relative h-full w-full">
           <Image
@@ -78,33 +76,46 @@ export default function Hero() {
             alt="studio8creatives architectural editorial portrait"
             fill
             priority
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            className="object-cover object-top brightness-[0.68] contrast-[1.12] saturate-[0.22]"
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            className="object-cover object-top brightness-[0.65] contrast-[1.12] saturate-[0.18]"
           />
-          {/* Legibility scrims for fixed header + headline */}
-          <div className="absolute inset-0 bg-[#0a0a0a]/48 lg:bg-[#0a0a0a]/12" />
-          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#0a0a0a]/88 via-[#0a0a0a]/45 to-transparent" />
-          <div className="absolute inset-y-0 left-0 hidden w-56 bg-gradient-to-r from-[#0a0a0a] to-transparent lg:block" />
-          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0a0a0a] to-transparent" />
         </div>
       </div>
 
-      {/* Pure headline lockup — zero eyebrows, zero pills, zero badges, zero blinking dots */}
+      {/* Strong directional dark scrim protecting headline + fixed header across image seam */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, #0a0a0a 0%, #0a0a0a 32%, rgba(10,10,10,0.88) 50%, rgba(10,10,10,0.42) 74%, rgba(10,10,10,0.18) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#0a0a0a]/92 via-[#0a0a0a]/50 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/55 to-transparent"
+      />
+
+      {/* Pure headline lockup — uniform Oswald 700 optical weight + Instrument Serif italic */}
       <div className="relative z-10 w-full px-5 pb-14 pt-28 sm:px-8 sm:pb-16 lg:px-12 lg:pb-20">
         <h1 className="max-w-[96rem] text-[#ece7dc]">
           <span className="block overflow-hidden">
             <span
               data-hero-line
-              className="block font-condensed text-[clamp(3.15rem,11.6vw,9.75rem)] font-extrabold lowercase leading-[0.86] tracking-[-0.02em]"
+              className="block font-condensed text-[clamp(3.25rem,11vw,9.25rem)] font-bold uppercase leading-[0.94] tracking-[-0.03em]"
             >
-              studio<span className="font-display text-[1.14em] font-normal italic text-[#e11d13]">8</span>creatives
+              studio8creatives
             </span>
           </span>
 
           <span className="block overflow-hidden">
             <span
               data-hero-line
-              className="block font-condensed text-[clamp(3.15rem,12.2vw,10.5rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.015em]"
+              className="block font-condensed text-[clamp(3.25rem,11.6vw,9.75rem)] font-bold uppercase leading-[0.94] tracking-[-0.03em]"
             >
               <span className="font-display font-normal lowercase italic tracking-[-0.01em] text-[#ece7dc]">
                 shapes
@@ -116,7 +127,7 @@ export default function Hero() {
           <span className="block overflow-hidden">
             <span
               data-hero-line
-              className="block font-condensed text-[clamp(3.15rem,12.2vw,10.5rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.015em]"
+              className="block font-condensed text-[clamp(3.25rem,11.6vw,9.75rem)] font-bold uppercase leading-[0.94] tracking-[-0.03em]"
             >
               <span className="font-display font-normal lowercase italic tracking-[-0.01em] text-[#e11d13]">
                 &amp; the

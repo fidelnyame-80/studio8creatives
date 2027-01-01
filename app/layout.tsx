@@ -1,14 +1,25 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Geist_Mono, Instrument_Serif } from "next/font/google";
+import {
+  Geist_Mono,
+  Instrument_Serif,
+  Oswald,
+  Space_Grotesk,
+} from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import Preloader from "@/components/Preloader";
 import { site } from "@/constants/site";
 import "./globals.css";
 
-const barlowCondensed = Barlow_Condensed({
+const oswald = Oswald({
   variable: "--font-condensed",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -77,13 +88,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${barlowCondensed.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full`}
+      className={`${oswald.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full`}
     >
       <head>
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -91,7 +98,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-[#0a0a0a] text-[#ece7dc]">
+      <body className="flex min-h-full flex-col bg-[#0a0a0a] font-sans text-[#ece7dc]">
         <Preloader />
         <SmoothScroll>{children}</SmoothScroll>
       </body>

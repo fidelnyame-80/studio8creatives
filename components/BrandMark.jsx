@@ -18,15 +18,12 @@ export default function BrandMark({ tone = "light" }) {
 
   const inkClass = tone === "dark" ? "text-[#0a0a0a]" : "text-[#ece7dc]";
 
+  // Uniform optical weight, kerning, and baseline across the entire wordmark
   return (
     <span
-      className={`inline-flex items-baseline font-condensed text-[22px] font-extrabold lowercase leading-none tracking-[-0.015em] select-none ${inkClass}`}
+      className={`inline-flex items-baseline font-condensed text-[21px] font-bold lowercase leading-none tracking-[-0.01em] select-none ${inkClass}`}
     >
-      studio
-      <span className="font-display text-[1.18em] font-normal italic leading-none text-[#e11d13]">
-        8
-      </span>
-      creatives
+      studio<span className="text-[#e11d13] tabular-nums">{site.wordmarkNumber}</span>creatives
     </span>
   );
 }
