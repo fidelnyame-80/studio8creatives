@@ -1,19 +1,18 @@
 export const site = {
-  name: "Studio8 Creatives",
-  shortName: "Studio8",
+  name: "studio8creatives",
+  shortName: "studio8",
   wordmarkNumber: "8",
   url: "https://studio8creatives.com",
   location: "Accra, Ghana",
   timezone: "GMT",
-  founded: "2018",
   description:
-    "Studio8 Creatives is an Accra design and web studio building websites, brand identities, graphic systems, and product interfaces for growing businesses.",
+    "studio8creatives is an independent design and web studio in Accra, Ghana specializing in website designing, graphic designing, UI/UX designs, and branding.",
   whatsappNumber: "+233593565378",
   whatsappDigits: "233593565378",
-  // Paste the live Calendly scheduling URL here to activate direct booking links.
+  // Paste live Calendly URL here to activate direct booking links.
   calendlyUrl: "",
   defaultWhatsappMessage:
-    "Hi Studio8 Creatives, I'd like to discuss a project.",
+    "Hi studio8creatives, I'd like to discuss a project.",
 };
 
 export function whatsappHref(message = site.defaultWhatsappMessage) {
@@ -31,42 +30,46 @@ export const navLinks = [
 ];
 
 export const studioStats = [
-  { value: "150+", label: "Clients served" },
-  { value: "250+", label: "Projects delivered" },
-  { value: "8 yrs", label: "In operation" },
+  { value: 150, suffix: "+", label: "Clients served" },
+  { value: 250, suffix: "+", label: "Projects delivered" },
+  { value: 8, suffix: " yrs", label: "in operation" },
 ];
 
 export const processSteps = [
   {
+    number: "1",
     index: "01",
     title: "Discovery & Scope",
     timing: "Week 1",
     description:
-      "We review your current site or brand, define the audience, agree on deliverables, and lock a fixed schedule before any design work starts.",
+      "Audit the current site or brand, pin down audience and deliverables, and agree on a fixed schedule before a pixel moves.",
     output: "Written brief & milestone schedule",
   },
   {
+    number: "2",
     index: "02",
     title: "Structure & Direction",
     timing: "Week 2",
     description:
-      "Site architecture, content hierarchy, wireframes, and one focused visual direction grounded in real copy instead of placeholder text.",
-    output: "Sitemap, wireframes & style sheet",
+      "Sitemap, content hierarchy, wireframes, and one decisive visual direction set against real copy—never dummy text.",
+    output: "Architecture, wireframes & type sheet",
   },
   {
+    number: "3",
     index: "03",
     title: "Design & Build",
     timing: "Weeks 3–5",
     description:
-      "Production layouts, responsive front-end engineering, and asset prep built in weekly review drops so feedback stays concrete.",
-    output: "Staging link or brand kit files",
+      "Responsive interface layouts, motion choreography, and production Next.js engineering delivered in weekly review drops.",
+    output: "Staging URL or brand master kit",
   },
   {
+    number: "4",
     index: "04",
     title: "Review & Handover",
     timing: "Week 6",
     description:
-      "Cross-device QA, performance checks, SEO metadata, and clean handover documentation so your team can update content confidently.",
+      "Cross-device QA, performance tuning, SEO metadata, and clean documentation so your team owns the finished work.",
     output: "Live launch & source files",
   },
 ];
@@ -74,26 +77,26 @@ export const processSteps = [
 export const studioPrinciples = [
   {
     index: "01",
-    title: "Clarity before decoration",
+    title: "Hierarchy before ornament",
     description:
-      "Typography, hierarchy, and real photography carry the page. Every rule, border, and color choice has to earn its space.",
+      "Scale, rhythm, and real photography carry the page. Nothing sits on the canvas unless it sharpens meaning or pace.",
   },
   {
     index: "02",
-    title: "Real copy early",
+    title: "Real copy from week one",
     description:
-      "We write and structure around actual headlines, offers, and product names from week one so layouts survive launch day intact.",
+      "We lay out actual headlines, offers, and product names early so every screen holds its tension at launch.",
   },
   {
     index: "03",
-    title: "Direct communication",
+    title: "Direct line to the makers",
     description:
-      "You speak straight to the designers and engineers building the work via WhatsApp and scheduled review calls—no account-manager relays.",
+      "You talk straight to the designers and engineers building the site via WhatsApp and scheduled reviews—zero relays.",
   },
   {
     index: "04",
-    title: "Built to maintain",
+    title: "Engineered to last",
     description:
-      "Clean component structure, documented brand guidelines, and lightweight code mean future edits stay fast and predictable.",
+      "Clean component architecture, documented brand systems, and lean code keep updates fast long after handoff.",
   },
 ];

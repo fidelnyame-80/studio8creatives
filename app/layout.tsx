@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Barlow_Condensed, Geist_Mono, Instrument_Serif } from "next/font/google";
+import SmoothScroll from "@/components/SmoothScroll";
+import Preloader from "@/components/Preloader";
 import { site } from "@/constants/site";
 import "./globals.css";
+
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-condensed",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+});
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-display",
@@ -19,7 +27,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Design & Web Studio, Accra`,
+    default: `${site.name} — Design & Web Studio`,
     template: `%s — ${site.name}`,
   },
   description: site.description,
@@ -27,18 +35,37 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: site.name,
-    title: `${site.name} — Design & Web Studio, Accra`,
+    title: `${site.name} — Design & Web Studio`,
     description: site.description,
     url: site.url,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Design & Web Studio, Accra`,
+    title: `${site.name} — Design & Web Studio`,
     description: site.description,
   },
   icons: {
-    // Replace with the final Studio8 Creatives mark once delivered.
+    // Swap to final studio8creatives favicon once delivered.
     icon: "/images/designs7.webp",
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Accra",
+    addressCountry: "GH",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: site.whatsappNumber,
+    contactType: "sales",
+    availableLanguage: "English",
   },
 };
 
@@ -50,16 +77,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${geistMono.variable} h-full`}
+      className={`${barlowCondensed.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full`}
     >
       <head>
         <link
           href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
           rel="stylesheet"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
       </head>
-      <body className="flex min-h-full flex-col bg-[#080808] text-[#edeae0]">
-        {children}
+      <body className="flex min-h-full flex-col bg-[#0a0a0a] text-[#ece7dc]">
+        <Preloader />
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

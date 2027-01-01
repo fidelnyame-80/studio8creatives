@@ -8,7 +8,7 @@ export default function BrandMark({ tone = "light" }) {
       <Image
         src={images.logo}
         alt={site.name}
-        width={128}
+        width={136}
         height={32}
         className="h-7 w-auto object-contain"
         priority
@@ -16,16 +16,17 @@ export default function BrandMark({ tone = "light" }) {
     );
   }
 
-  const inkClass = tone === "dark" ? "text-[#080808]" : "text-[#edeae0]";
+  const inkClass = tone === "dark" ? "text-[#0a0a0a]" : "text-[#ece7dc]";
 
   return (
     <span
-      className={`inline-flex items-baseline text-[19px] font-black uppercase leading-none tracking-[-0.06em] select-none ${inkClass}`}
+      className={`inline-flex items-baseline font-condensed text-[22px] font-extrabold lowercase leading-none tracking-[-0.015em] select-none ${inkClass}`}
     >
-      Studio
-      <span className="font-display text-[1.3em] font-normal italic leading-none tracking-[-0.02em] text-[#e12617]">
-        {site.wordmarkNumber}
+      studio
+      <span className="font-display text-[1.18em] font-normal italic leading-none text-[#e11d13]">
+        8
       </span>
+      creatives
     </span>
   );
 }

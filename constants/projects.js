@@ -6,61 +6,58 @@ export const projectCategories = [
   "Graphic Design",
 ];
 
-// Sample project metadata aligned with the existing images in /public/images/designs1–6.webp.
-// Replace client names, figures, and summaries with final case-study copy as needed.
+// Swap image paths and final client details here as approved photography arrives.
 export const projects = [
   {
-    slug: "black-label-reserve",
+    slug: "premium-liquor-collection",
     index: "01",
-    title: "Black Label Reserve",
-    client: "Curated Reserve Concepts",
+    title: "Premium Liquor Collection",
+    client: "Curated Reserve Spirits",
     category: "Web Design",
     year: "2025",
     duration: "3 weeks",
-    latest: true,
     featured: true,
     image: "/images/designs1.webp",
-    alt: "Dark editorial landing page hero featuring a whiskey bottle showcase for Black Label Reserve",
+    alt: "Dark editorial bottle showcase for Premium Liquor Collection",
     summary:
-      "Editorial product showcase for a reserve spirits collection, built around dark bottle photography, serif headlines, and quiet navigation.",
+      "Flagship digital catalog for a reserve spirits collection, pairing low-key bottle photography with sharp serif pacing and uncluttered navigation.",
     challenge:
-      "Beverage distributor sites often drown flagship bottles in promotional banners and cluttered pricing grids, stripping away the calm pacing buyers expect for reserve stock.",
+      "Most beverage sites bury rare stock under promo banners and noisy price tags, flattening the sense of craft behind reserve bottles.",
     approach:
-      "We stripped the hero down to a single focal bottle, restrained brass linework, and a direct collection trigger paired with crisp slider controls for tasting notes.",
+      "We cleared the frame around a single bottle silhouette, restrained gold linework, and disciplined slider pacing built for tasting notes and trade inquiries.",
     outcome:
-      "Clear visual hierarchy reduced hero copy by 45% and framed each bottle edition as an editorial catalog entry ready for trade buyers.",
+      "Cut hero copy by 45% and structured each bottle release as a focused catalog entry ready for private and wholesale buyers.",
     deliverables: [
       "Homepage art direction",
-      "Responsive desktop & mobile mockups",
-      "Collection carousel UI spec",
-      "Typography and dark-surface palette guide",
+      "Responsive desktop & mobile layouts",
+      "Collection slider UI specification",
+      "Dark-surface palette & typography guide",
     ],
   },
   {
-    slug: "perfumegal-storefront",
+    slug: "perfumegal",
     index: "02",
     title: "PerfumeGal",
     client: "PerfumeGal Atelier",
     category: "Branding",
     year: "2025",
     duration: "4 weeks",
-    latest: true,
     featured: true,
     image: "/images/designs2.webp",
-    alt: "Warm cream editorial perfume landing page displaying a glass eau de parfum bottle on marble",
+    alt: "Warm editorial fragrance bottle and identity study for PerfumeGal",
     summary:
-      "Visual identity direction and landing page concept pairing warm paper surfaces, crisp label design, and high-contrast editorial typography.",
+      "Fragrance identity and editorial storefront concept built around warm stone surfaces, crisp label typography, and daylight still-life direction.",
     challenge:
-      "The fragrance line needed to feel refined and tactile online without resorting to busy floral overlays or loud discount stickers.",
+      "The fragrance line needed tactile poise online without leaning on generic floral motifs or discount badges.",
     approach:
-      "We built the label typography and page grid on the same warm stone palette, letting natural daylight shadows and restrained spacing carry the bottle photography.",
+      "Label typography and page grid share the same warm bone tone, letting hard sunlight shadows and generous margins carry the glass silhouette.",
     outcome:
-      "Unified packaging labels and web art direction into one repeatable template system for seasonal scent releases.",
+      "Unified bottle labels and web direction into one repeatable launch template for seasonal scent drops.",
     deliverables: [
       "Packaging label typography system",
-      "Editorial landing page layout",
+      "Editorial launch page layout",
       "Still-life photography direction",
-      "Color & type guideline sheet",
+      "Color & type usage sheet",
     ],
   },
   {
@@ -71,23 +68,22 @@ export const projects = [
     category: "Web Design",
     year: "2024",
     duration: "5 weeks",
-    latest: false,
     featured: true,
     image: "/images/designs3.webp",
-    alt: "Clean healthcare website layout showing dental services and patient appointment entry points",
+    alt: "Patient-focused website architecture for DentaCare Clinic",
     summary:
-      "Patient-facing website redesign organizing five core dental services, clear appointment routing, and readable practitioner summaries.",
+      "Structured patient website consolidating five core dental practices, clear appointment entry points, and readable clinician profiles.",
     challenge:
-      "Prospective patients had to dig through dense PDFs and phone menus to confirm which treatments the clinic actually offered.",
+      "Patients had to hunt through dense menus and outdated PDFs to confirm treatments or reach the booking desk.",
     approach:
-      "We mapped the homepage directly to top patient questions—treatment categories, clinic hours, and direct booking—using warm photography and calm spacing.",
+      "We organized the homepage around the clinic's highest-intent actions—treatment selection, hours, and booking—backed by clean typographic grouping.",
     outcome:
-      "Reorganized 18 treatment pages into 5 scannable service groups with a two-step booking path visible above the fold.",
+      "Condensed 18 service pages into 5 scannable directories with direct two-step appointment access.",
     deliverables: [
       "Sitemap & patient flow mapping",
-      "Multi-section marketing website design",
-      "Iconography & service directory cards",
-      "Mobile responsive screen set",
+      "Multi-section website design",
+      "Treatment directory architecture",
+      "Responsive mobile screen set",
     ],
   },
   {
@@ -98,50 +94,48 @@ export const projects = [
     category: "UI/UX Designs",
     year: "2025",
     duration: "5 weeks",
-    latest: true,
     featured: true,
     image: "/images/designs4.webp",
-    alt: "Dark product dashboard interface displaying revenue KPIs, conversion metrics, and line charts",
+    alt: "Dark SaaS analytics interface redesign for Nexora Analytics",
     summary:
-      "B2B analytics dashboard interface prioritizing tabular KPI legibility, date-range filtering, and structured revenue trend reporting.",
+      "Product dashboard redesign focused on tabular KPI alignment, clean date-range comparison, and high-contrast multi-series chart legibility.",
     challenge:
-      "Finance and growth teams spent too long parsing cramped chart widgets that hid percentage changes and date comparisons.",
+      "Finance and growth teams lost time decoding cramped cards that hid period-over-period variance.",
     approach:
-      "We established strict column alignment, consistent tabular numerals across all four primary KPIs, and a calm sidebar hierarchy separating reporting from settings.",
+      "Enforced strict column rhythm, tabular numerals on all core metrics, and calm navigation separating reporting views from configuration.",
     outcome:
-      "Reduced primary dashboard widgets from 12 competing panels to 5 focused views with consistent comparison intervals.",
+      "Reduced primary dashboard clutter from 12 competing panels to 5 decisive views with uniform comparison controls.",
     deliverables: [
       "Information hierarchy & UX wireframes",
-      "Dashboard KPI & chart component specs",
+      "KPI & chart component specs",
       "Filter bar and table state designs",
-      "Interactive prototype for review",
+      "Interactive review prototype",
     ],
   },
   {
-    slug: "nexora-launch-concept",
+    slug: "nexora-campaign-visual",
     index: "05",
     title: "Nexora Launch Visual",
     client: "Nexora Campaign Study",
     category: "Graphic Design",
     year: "2024",
     duration: "2 weeks",
-    latest: false,
     featured: false,
     image: "/images/designs5.webp",
-    alt: "High-contrast dark automotive campaign key visual with architectural night lighting",
+    alt: "High-contrast automotive campaign art direction for Nexora",
     summary:
-      "Launch key visual and promotional header study exploring dramatic studio lighting, disciplined headline stacking, and structured proof bars.",
+      "High-contrast campaign key visual and launch header study balancing architectural night lighting with tight display headline locks.",
     challenge:
-      "The concept campaign needed high visual contrast that could adapt cleanly from a desktop hero banner down to square launch announcements.",
+      "The key visual had to hold strong contrast from wide launch banners down to square announcement crops.",
     approach:
-      "We composed the visual around a single strong horizontal vanishing line, reserving the left column strictly for headline copy and action triggers.",
+      "Anchored composition on a single horizontal vanishing line, keeping headline typography isolated in clean dark space.",
     outcome:
-      "Delivered a master key visual plus four cropped aspect ratios ready for web banners, slide decks, and social rollouts.",
+      "Shipped one master artwork plus four locked aspect ratios for web headers, decks, and social rollouts.",
     deliverables: [
       "Primary campaign key visual",
-      "Landing header layout",
-      "Feature strip composition",
-      "Multi-ratio social export pack",
+      "Hero layout composition",
+      "Supporting grid strip",
+      "Multi-ratio export pack",
     ],
   },
   {
@@ -152,23 +146,22 @@ export const projects = [
     category: "Branding",
     year: "2024",
     duration: "4 weeks",
-    latest: false,
     featured: false,
     image: "/images/designs6.webp",
-    alt: "Editorial portfolio homepage and poster collage system for an independent design studio",
+    alt: "Poster collage identity and four-discipline site design for Studio A",
     summary:
-      "Poster-led visual identity and four-column service homepage built for an independent design practice showcasing editorial and print work.",
+      "Poster-led identity system and four-column service layout built for an independent design practice working across editorial and print.",
     challenge:
-      "The studio wanted a sharp point of view that stood apart from plain minimal templates while keeping its service list immediately legible.",
+      "The practice needed an unmistakable visual voice without obscuring its core service offering.",
     approach:
-      "We paired condensed uppercase display headlines and cut-paper portrait art with a disciplined dark four-column service index underneath.",
+      "Paired condensed uppercase display locks and cut-paper portrait art with a razor-clean dark index below.",
     outcome:
-      "Established a distinctive homepage and poster grammar applied across proposals, social drops, and project decks.",
+      "Rolled out a unified visual grammar across proposals, launch decks, and portfolio homepages.",
     deliverables: [
       "Wordmark & poster grid system",
-      "Editorial collage art direction",
-      "Portfolio homepage UI layout",
-      "Four-discipline service index design",
+      "Collage art direction",
+      "Portfolio homepage layout",
+      "Four-discipline service index",
     ],
   },
 ];
