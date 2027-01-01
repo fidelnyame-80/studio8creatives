@@ -3,7 +3,6 @@ import PageHeader from "@/components/PageHeader";
 import WorkGallery from "@/components/WorkGallery";
 import ContactCTA from "@/components/ContactCTA";
 import Footer from "@/components/Footer";
-import { projects } from "@/constants/projects";
 
 export const metadata = {
   title: "Work",
@@ -13,14 +12,13 @@ export const metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#0b0b0c]">
+    <div className="flex min-h-screen flex-col bg-[#080808]">
       <Navbar />
       <main className="flex-1">
         <PageHeader
-          eyebrow="Selected Work"
-          title="Projects across web, branding, graphics, and product UI."
-          description="Filter by discipline or switch to the index ledger to scan timelines and categories quickly."
-          meta={`${String(projects.length).padStart(2, "0")} Case Studies · 2024–2025`}
+          title="The"
+          italicWord="archive."
+          description="Websites, identities, campaigns, and interfaces shipped from Accra. Filter by discipline or switch to the index."
         />
         <WorkGallery />
         <ContactCTA compact />

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ContactCTA from "@/components/ContactCTA";
 import Footer from "@/components/Footer";
@@ -45,137 +44,113 @@ export default async function ProjectDetailPage({ params }) {
 
   const { prev, next } = getAdjacentProjects(slug);
 
-  const metaItems = [
-    { label: "Client", value: project.client },
-    { label: "Discipline", value: project.category },
-    { label: "Duration", value: project.duration, tabular: true },
-    { label: "Year", value: project.year, tabular: true },
-  ];
-
   return (
-    <div className="flex min-h-screen flex-col bg-[#0b0b0c]">
+    <div className="flex min-h-screen flex-col bg-[#080808]">
       <Navbar />
-      <main className="flex-1 text-[#f2efe9]">
-        <section className="px-6 pb-12 pt-12 lg:px-10 lg:pt-16">
-          <div className="mx-auto max-w-7xl">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#9c978e] transition-colors duration-150 hover:text-[#f2efe9]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Back to all work
-            </Link>
+      <main className="flex-1 text-[#edeae0]">
+        <section className="px-5 pb-12 pt-10 sm:px-8 lg:px-12 lg:pt-16">
+          <Link
+            href="/work"
+            className="inline-block border-b border-[#edeae0]/30 pb-0.5 text-sm text-[#edeae0]/70 transition-colors duration-150 hover:border-[#e12617] hover:text-[#e12617]"
+          >
+            ← All work
+          </Link>
 
-            <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#d9382e]">
-                  Case Study <span className="tabular-nums">{project.index}</span>
-                </p>
-                <h1 className="mt-4 text-4xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-                  {project.title}
-                </h1>
-              </div>
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
+            <h1 className="text-[clamp(3rem,9vw,7.25rem)] font-black uppercase leading-[0.86] tracking-[-0.055em] lg:col-span-9">
+              {project.title}
+            </h1>
+            <p className="font-display text-3xl italic text-[#e12617] tabular-nums lg:col-span-3 lg:text-right">
+              {project.year}
+            </p>
+          </div>
 
-              <div className="lg:col-span-4 lg:text-right">
-                <a
-                  href={whatsappHref(
-                    `Hi Studio8 Creatives, I saw the ${project.title} case study and want to discuss something similar.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/[0.2] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2efe9] transition-colors duration-150 hover:border-[#d9382e] hover:bg-[#d9382e]"
-                >
-                  Discuss a similar brief
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
+          <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-[#edeae0]/20 py-5 text-sm sm:grid-cols-4">
+            <div>
+              <dt className="text-[#edeae0]/45">Client</dt>
+              <dd className="mt-1 text-[#edeae0]">{project.client}</dd>
             </div>
-
-            <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-white/[0.12] py-6 sm:grid-cols-4">
-              {metaItems.map((item) => (
-                <div key={item.label}>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6f6b64]">
-                    {item.label}
-                  </dt>
-                  <dd
-                    className={`mt-1.5 text-sm text-[#f2efe9] ${
-                      item.tabular ? "tabular-nums" : ""
-                    }`}
-                  >
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="relative mt-10 aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-white/[0.12] bg-[#121214]">
-              <Image
-                src={project.image}
-                alt={project.alt}
-                fill
-                priority
-                sizes="(min-width: 1280px) 1280px, 100vw"
-                className="object-cover"
-              />
+            <div>
+              <dt className="text-[#edeae0]/45">Discipline</dt>
+              <dd className="mt-1 text-[#edeae0]">{project.category}</dd>
             </div>
+            <div>
+              <dt className="text-[#edeae0]/45">Timeline</dt>
+              <dd className="mt-1 tabular-nums text-[#edeae0]">
+                {project.duration}
+              </dd>
+            </div>
+            <div className="sm:text-right">
+              <a
+                href={whatsappHref(
+                  `Hi Studio8 Creatives, I saw ${project.title} and want to discuss a similar project.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block border-b border-[#e12617] pb-0.5 font-medium text-[#edeae0] transition-colors duration-150 hover:text-[#e12617]"
+              >
+                Ask about similar work ↗
+              </a>
+            </div>
+          </dl>
+
+          <div className="relative mt-10 aspect-[16/10] w-full overflow-hidden bg-[#111111]">
+            <Image
+              src={project.image}
+              alt={project.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
           </div>
         </section>
 
-        <section className="px-6 py-16 lg:px-10 lg:py-24">
-          <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12">
+        {/* Raw bone editorial reading band */}
+        <section className="w-full bg-[#edeae0] px-5 py-20 text-[#080808] sm:px-8 lg:px-12 lg:py-28">
+          <div className="grid gap-14 lg:grid-cols-12">
             <div className="space-y-12 lg:col-span-7">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6f6b64]">
-                  01 · Summary
-                </p>
-                <p className="mt-4 text-xl leading-[1.55] tracking-[-0.015em] text-[#f2efe9]">
-                  {project.summary}
-                </p>
-              </div>
+              <p className="text-2xl font-medium leading-[1.3] tracking-[-0.025em] text-[#080808] sm:text-3xl">
+                {project.summary}
+              </p>
 
-              <div className="border-t border-white/[0.12] pt-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6f6b64]">
-                  02 · The Problem
-                </p>
-                <p className="mt-4 text-base leading-[1.7] text-[#9c978e]">
+              <div className="border-t border-[#080808]/20 pt-8">
+                <h2 className="font-display text-3xl italic text-[#080808]">
+                  The brief
+                </h2>
+                <p className="mt-3 max-w-xl text-base leading-[1.65] text-[#55524b]">
                   {project.challenge}
                 </p>
               </div>
 
-              <div className="border-t border-white/[0.12] pt-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6f6b64]">
-                  03 · Approach
-                </p>
-                <p className="mt-4 text-base leading-[1.7] text-[#9c978e]">
+              <div className="border-t border-[#080808]/20 pt-8">
+                <h2 className="font-display text-3xl italic text-[#080808]">
+                  Direction
+                </h2>
+                <p className="mt-3 max-w-xl text-base leading-[1.65] text-[#55524b]">
                   {project.approach}
                 </p>
               </div>
 
-              <div className="border-t border-white/[0.12] pt-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#d9382e]">
-                  04 · Outcome
-                </p>
-                <p className="mt-4 text-base leading-[1.7] text-[#f2efe9]">
+              <div className="border-t border-[#080808]/20 pt-8">
+                <h2 className="font-display text-3xl italic text-[#e12617]">
+                  Result
+                </h2>
+                <p className="mt-3 max-w-xl text-base leading-[1.65] text-[#080808]">
                   {project.outcome}
                 </p>
               </div>
             </div>
 
             <aside className="lg:col-span-4 lg:col-start-9">
-              <div className="border-t border-white/[0.12] pt-6 lg:sticky lg:top-24">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6f6b64]">
+              <div className="border-t border-[#080808]/25 pt-6 lg:sticky lg:top-20">
+                <h2 className="text-xs font-bold uppercase tracking-[0.08em] text-[#55524b]">
                   Deliverables
-                </p>
-                <ul className="mt-5 divide-y divide-white/[0.1] border-b border-white/[0.1]">
-                  {project.deliverables.map((item, idx) => (
-                    <li
-                      key={item}
-                      className="flex items-baseline gap-4 py-3.5 text-sm text-[#f2efe9]"
-                    >
-                      <span className="font-mono text-[10px] tabular-nums text-[#6f6b64]">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span>{item}</span>
+                </h2>
+                <ul className="mt-5 divide-y divide-[#080808]/15 border-b border-[#080808]/15">
+                  {project.deliverables.map((item) => (
+                    <li key={item} className="py-3.5 text-sm font-medium text-[#080808]">
+                      {item}
                     </li>
                   ))}
                 </ul>
@@ -187,39 +162,30 @@ export default async function ProjectDetailPage({ params }) {
         {(prev || next) && (
           <nav
             aria-label="Adjacent projects"
-            className="border-t border-white/[0.12] px-6 py-12 lg:px-10"
+            className="grid border-t border-[#edeae0]/15 bg-[#080808] sm:grid-cols-2"
           >
-            <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2">
-              {prev && (
-                <Link
-                  href={`/work/${prev.slug}`}
-                  className="group flex flex-col justify-between border border-white/[0.12] p-6 transition-colors duration-150 hover:bg-[#121214]"
-                >
-                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6f6b64]">
-                    <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                    Previous project
-                  </span>
-                  <span className="mt-4 text-xl font-medium tracking-[-0.02em] text-[#f2efe9] group-hover:text-[#d9382e]">
-                    {prev.title}
-                  </span>
-                </Link>
-              )}
-
-              {next && (
-                <Link
-                  href={`/work/${next.slug}`}
-                  className="group flex flex-col items-end justify-between border border-white/[0.12] p-6 text-right transition-colors duration-150 hover:bg-[#121214]"
-                >
-                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6f6b64]">
-                    Next project
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                  <span className="mt-4 text-xl font-medium tracking-[-0.02em] text-[#f2efe9] group-hover:text-[#d9382e]">
-                    {next.title}
-                  </span>
-                </Link>
-              )}
-            </div>
+            {prev && (
+              <Link
+                href={`/work/${prev.slug}`}
+                className="group border-b border-[#edeae0]/15 px-5 py-12 transition-colors duration-150 hover:bg-[#111111] sm:border-b-0 sm:border-r sm:px-8 lg:px-12"
+              >
+                <span className="text-xs text-[#edeae0]/50">← Previous</span>
+                <span className="mt-3 block font-display text-3xl italic text-[#edeae0] transition-colors duration-150 group-hover:text-[#e12617] sm:text-4xl">
+                  {prev.title}
+                </span>
+              </Link>
+            )}
+            {next && (
+              <Link
+                href={`/work/${next.slug}`}
+                className="group px-5 py-12 text-right transition-colors duration-150 hover:bg-[#111111] sm:px-8 lg:px-12"
+              >
+                <span className="text-xs text-[#edeae0]/50">Next →</span>
+                <span className="mt-3 block font-display text-3xl italic text-[#edeae0] transition-colors duration-150 group-hover:text-[#e12617] sm:text-4xl">
+                  {next.title}
+                </span>
+              </Link>
+            )}
           </nav>
         )}
 

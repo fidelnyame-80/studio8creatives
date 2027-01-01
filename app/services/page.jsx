@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import PageHeader from "@/components/PageHeader";
 import Process from "@/components/Process";
@@ -15,80 +14,68 @@ export const metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#0b0b0c]">
+    <div className="flex min-h-screen flex-col bg-[#080808]">
       <Navbar />
       <main className="flex-1">
         <PageHeader
-          eyebrow="Services"
-          title="Four core disciplines. Clear scope before work begins."
-          description="We focus on the design and engineering work that moves a business online—websites, graphic systems, product interfaces, and brand identity."
-          meta="04 Disciplines · Fixed Milestones"
+          title="Four"
+          italicWord="disciplines."
+          description="Websites, graphic systems, product interfaces, and brand identity. Nothing padded onto the menu."
         />
 
-        <section className="bg-[#0b0b0c] px-6 py-10 text-[#f2efe9] lg:px-10 lg:py-16">
-          <div className="mx-auto max-w-7xl divide-y divide-white/[0.12]">
-            {services.map((service) => (
+        <section className="w-full bg-[#edeae0] px-5 py-8 text-[#080808] sm:px-8 lg:px-12 lg:py-14">
+          <div className="divide-y divide-[#080808]/20">
+            {services.map((service, idx) => (
               <article
                 key={service.slug}
                 id={service.slug}
-                className="scroll-mt-24 grid gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-20"
+                className="scroll-mt-20 grid gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-20"
               >
-                <div className="lg:col-span-5">
-                  <div className="flex items-baseline gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#6f6b64]">
-                    <span className="tabular-nums text-[#d9382e]">
-                      {service.index}
-                    </span>
-                    <span>Typical timeline: </span>
-                    <span className="tabular-nums text-[#9c978e]">
-                      {service.timeline}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-4 text-3xl font-medium tracking-[-0.03em] text-[#f2efe9] sm:text-4xl">
+                <div className="lg:col-span-6">
+                  <span className="font-display text-3xl italic text-[#e12617] tabular-nums">
+                    {service.index}
+                  </span>
+                  <h2
+                    className={`mt-2 text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[0.9] ${
+                      idx % 2 === 1
+                        ? "font-display font-normal italic tracking-[-0.02em]"
+                        : "font-black uppercase tracking-[-0.05em]"
+                    }`}
+                  >
                     {service.title}
                   </h2>
-
-                  <p className="mt-5 max-w-md text-[15px] leading-[1.7] text-[#9c978e]">
+                  <p className="mt-6 max-w-md text-base leading-[1.65] text-[#55524b]">
                     {service.description}
                   </p>
-
-                  <p className="mt-6 border-t border-white/[0.1] pt-4 text-sm text-[#9c978e]">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6f6b64]">
-                      Best suited for:{" "}
+                  <p className="mt-4 text-sm text-[#080808]">
+                    Timeline:{" "}
+                    <span className="font-display text-xl italic tabular-nums">
+                      {service.timeline}
                     </span>
-                    {service.idealFor}
                   </p>
-
                   <a
                     href={whatsappHref(
                       `Hi Studio8 Creatives, I'd like to scope a ${service.title} project.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-8 inline-flex items-center gap-2 rounded-[2px] border border-white/[0.2] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2efe9] transition-colors duration-150 hover:border-[#d9382e] hover:bg-[#d9382e]"
+                    className="mt-8 inline-block border-b-2 border-[#080808] pb-1 text-lg font-bold tracking-[-0.02em] text-[#080808] transition-colors duration-150 hover:border-[#e12617] hover:text-[#e12617]"
                   >
-                    Ask about {service.shortTitle}
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    Ask about {service.shortTitle} ↗
                   </a>
                 </div>
 
-                <div className="lg:col-span-7 lg:pl-8">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6f6b64]">
-                    Included Deliverables
-                  </p>
-                  <ul className="mt-5 divide-y divide-white/[0.1] border-y border-white/[0.1]">
-                    {service.deliverables.map((item, idx) => (
-                      <li
-                        key={item}
-                        className="flex items-baseline gap-5 py-4 text-[15px] text-[#f2efe9]"
-                      >
-                        <span className="font-mono text-[11px] tabular-nums text-[#6f6b64]">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        <span>{item}</span>
+                <div className="lg:col-span-5 lg:col-start-8 lg:pt-12">
+                  <ul className="divide-y divide-[#080808]/15 border-y border-[#080808]/15">
+                    {service.deliverables.map((item) => (
+                      <li key={item} className="py-4 text-base font-medium text-[#080808]">
+                        {item}
                       </li>
                     ))}
                   </ul>
+                  <p className="mt-5 text-sm leading-[1.55] text-[#55524b]">
+                    For: {service.idealFor}
+                  </p>
                 </div>
               </article>
             ))}
