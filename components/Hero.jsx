@@ -5,7 +5,7 @@ import HeroCards from "./heroCards";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#050914] px-6 pb-16 pt-32 text-white lg:min-h-[120vh] lg:pb-0">
+    <section className="relative overflow-hidden bg-[#050914] px-6 pb-16 pt-32 text-white lg:min-h-0 lg:pb-16">
       <svg
         aria-hidden="true"
         focusable="false"

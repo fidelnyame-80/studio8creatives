@@ -25,7 +25,7 @@ const techLogos = [
 
 export default function TechLogoStrip() {
   return (
-    <section className="relative overflow-hidden bg-[#050914] px-6 py-8 text-white">
+    <section className="relative overflow-hidden bg-[#050914] px-6 py-8 text-white lg:pt-4">
       <div className="mx-auto h-24 max-w-7xl">
         <LogoLoop
           logos={techLogos}
