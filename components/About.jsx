@@ -1,185 +1,69 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { animate, motion, useInView } from "framer-motion";
-import { Award, Rocket, Smile } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { images } from "@/constants/images";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
-const slideInLeft = {
-  hidden: { opacity: 0, x: -64 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
-const staggerGroup = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.12 },
-  },
-};
-
-const stats = [
-  {
-    icon: Smile,
-    value: 150,
-    suffix: "+",
-    label: "Happy Clients",
-    color: "text-[#2539a8]",
-  },
-  {
-    icon: Rocket,
-    value: 250,
-    suffix: "+",
-    label: "Projects Completed",
-    color: "text-[#ff1f2d]",
-  },
-  {
-    icon: Award,
-    value: 8,
-    suffix: "+",
-    label: "Years Experience",
-    color: "text-[#ff1f2d]",
-  },
-];
-
-function CountUp({ value, suffix = "" }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.8 });
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-
-    const controls = animate(0, value, {
-      duration: 0.85,
-      ease: "easeOut",
-      onUpdate: latest => setCount(Math.round(latest)),
-    });
-
-    return () => controls.stop();
-  }, [isInView, value]);
-
-  return (
-    <span ref={ref}>
-      {count}
-      {suffix}
-    </span>
-  );
-}
+import { site, studioStats } from "@/constants/site";
 
 export default function About() {
   return (
-    <section id="about" className="bg-[#050914] px-6 pb-24 pt-10 text-white">
-      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
-        <motion.div
-          className="relative hidden h-[450px] overflow-hidden rounded-3xl md:block"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.35 }}
-        >
-          <Image
-            src={images.about}
-            alt="About Aura Media"
-            fill
-            className="object-cover"
-            sizes="(min-width: 768px) 50vw, 100vw"
-          />
-        </motion.div>
-
-        <div className="space-y-10 md:space-y-0">
-          <motion.div
-            className="relative flex min-h-[560px] flex-col justify-end overflow-hidden rounded-3xl px-5 py-8 md:block md:min-h-0 md:overflow-visible md:rounded-none md:px-0 md:py-0"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.35 }}
-          >
+    <section
+      id="about"
+      className="border-t border-white/[0.12] bg-[#0b0b0c] px-6 py-24 text-[#f2efe9] lg:px-10 lg:py-28"
+    >
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <figure className="lg:col-span-5">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] border border-white/[0.12] bg-[#121214]">
             <Image
               src={images.about}
-              alt=""
+              alt="Editorial double-exposure city skyline portrait representing Studio8 Creatives"
               fill
-              className="object-cover md:hidden"
-              sizes="100vw"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/76 to-[#050914]/18 md:hidden" />
+          </div>
+          <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6f6b64]">
+            {site.name} · {site.location}
+          </figcaption>
+        </figure>
 
-            <div className="relative z-10">
-              <motion.p
-                className="mb-3 text-xs font-bold uppercase tracking-widest text-[#ff1f2d]"
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.8 }}
-              >
-                Who We Are
-              </motion.p>
+        <div className="lg:col-span-7">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#d9382e]">
+            About the Studio
+          </p>
 
-              <motion.h2
-                className="mb-6 text-4xl leading-tight md:text-5xl"
-                variants={slideInLeft}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.65 }}
-              >
-                Creative Design. <br />
-                Powerful <span className="text-[#ff1f2d]">Results.</span>
-              </motion.h2>
+          <h2 className="mt-4 max-w-xl text-3xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]">
+            A small team doing the design and the engineering under one roof.
+          </h2>
 
-              <motion.p
-                className="max-w-lg leading-7 text-white/70 md:mb-10 md:text-white/60"
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.45 }}
-              >
-                Aura Media is a digital design agency headquartered in Accra, Ghana, powered by a team of top-tier product engineers, designers, and creative strategists building modern websites, immersive brand systems, and high-performance digital experiences.
+          <p className="mt-6 max-w-xl text-base leading-[1.7] text-[#9c978e]">
+            Founded in Accra in 2018, {site.name} pairs product designers and
+            front-end engineers who prefer clear structure over noise. Instead of
+            handing off fragile mockups, we stay through build, QA, and launch
+            so the finished site reads and performs exactly as intended.
+          </p>
 
-                Recognized among the most advanced creative engineering teams in West Africa, we combine strategy, motion, UI/UX, branding, and development to create products that perform, scale, and leave lasting impressions.<br />
-              </motion.p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="mb-10 grid gap-6 sm:grid-cols-3"
-            variants={staggerGroup}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}
-          >
-            {stats.map(({ icon: Icon, value, suffix, label, color }) => (
-              <motion.div key={label} variants={fadeUp}>
-                <Icon className={`mb-3 ${color}`} />
-                <h3 className="text-2xl font-bold">
-                  <CountUp value={value} suffix={suffix} />
-                </h3>
-                <p className="text-sm text-white/60">{label}</p>
-              </motion.div>
+          <div className="mt-10 grid grid-cols-3 gap-6 border-y border-white/[0.12] py-7">
+            {studioStats.map((stat) => (
+              <div key={stat.label}>
+                <p className="text-2xl font-medium tracking-[-0.03em] text-[#f2efe9] tabular-nums sm:text-3xl">
+                  {stat.value}
+                </p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#6f6b64]">
+                  {stat.label}
+                </p>
+              </div>
             ))}
-          </motion.div>
+          </div>
 
-          <motion.button
-            className="rounded-xl bg-[#2539a8] px-8 py-4 text-sm font-bold"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.8 }}
-          >
-            ABOUT OUR AGENCY
-          </motion.button>
+          <div className="mt-10">
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-white/[0.2] px-6 py-3.5 text-sm font-medium text-[#f2efe9] transition-colors duration-150 hover:border-white/[0.45]"
+            >
+              More about the studio
+              <ArrowRight className="h-4 w-4 text-[#9c978e]" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
