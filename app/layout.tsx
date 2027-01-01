@@ -1,25 +1,37 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import { site } from "@/constants/site";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Aura Media",
-  description:
-    "Aura Media builds modern websites, brand systems, and digital experiences.",
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — Web Design, Branding & UI/UX Studio`,
+    template: `%s — ${site.name}`,
+  },
+  description: site.description,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: site.name,
+    title: `${site.name} — Web Design, Branding & UI/UX Studio`,
+    description: site.description,
+    url: site.url,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — Web Design, Branding & UI/UX Studio`,
+    description: site.description,
+  },
   icons: {
-    icon: "/images/AuraLogo.webp",
-    shortcut: "/images/AuraLogo.webp",
-    apple: "/images/AuraLogo.webp",
+    // Replace with the final Studio8 Creatives mark once delivered.
+    icon: "/images/designs7.webp",
   },
 };
 
@@ -29,14 +41,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${geistMono.variable} h-full`}>
       <head>
-        <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400&display=swap" rel="stylesheet"></link>
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+          rel="stylesheet"
+        />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col bg-[#0b0b0c] text-[#f2efe9]">
+        {children}
+      </body>
     </html>
   );
 }

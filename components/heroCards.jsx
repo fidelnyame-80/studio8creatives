@@ -1,122 +1,59 @@
-"use client";
-
-import { useRef, useState } from "react";
 import Image from "next/image";
-import styles from "./Hero.module.css";
+import Link from "next/link";
+import { images } from "@/constants/images";
 
-const cards = [
+const plates = [
   {
-    image: "/images/branding.webp",
-    label: "Branding",
-    left: "220px",
-    top: "120px",
-    rotate: "40deg",
-    finalLeft: 286,
-    finalTop: 42,
-    delay: "0.08s",
-    floatDelay: "0.35s",
-    floatDuration: "6.8s",
-    floatRise: "-7px",
-    floatDip: "4px",
+    src: images.webDesignCard,
+    caption: "FIG. 01 — WEB DESIGN",
+    alt: "Web design studio project preview",
+    className: "col-span-2 aspect-[16/10]",
+    sizes: "(min-width: 1024px) 42vw, 100vw",
   },
   {
-    image: "/images/webDesign.webp",
-    label: "Web Design",
-    left: "120px",
-    top: "58px",
-    rotate: "0deg",
-    finalLeft: 146,
-    finalTop: 42,
-    delay: "0.22s",
-    floatDelay: "1.1s",
-    floatDuration: "7.6s",
-    floatRise: "-5px",
-    floatDip: "6px",
+    src: images.brandingCard,
+    caption: "FIG. 02 — BRANDING",
+    alt: "Branding identity project preview",
+    className: "col-span-1 aspect-[4/3]",
+    sizes: "(min-width: 1024px) 21vw, 50vw",
   },
   {
-    image: "/images/digital.webp",
-    label: "Digital",
-    left: "18px",
-    top: "8px",
-    rotate: "-8deg",
-    finalLeft: 6,
-    finalTop: 42,
-    delay: "0.36s",
-    floatDelay: "0.75s",
-    floatDuration: "7.1s",
-    floatRise: "-6px",
-    floatDip: "5px",
+    src: images.digitalCard,
+    caption: "FIG. 03 — UI/UX",
+    alt: "Digital interface design project preview",
+    className: "col-span-1 aspect-[4/3]",
+    sizes: "(min-width: 1024px) 21vw, 50vw",
   },
 ];
 
-function StackingCard({ card, index, onImageReady }) {
-  const startLeft = Number.parseFloat(card.left);
-  const startTop = Number.parseFloat(card.top);
-
-  return (
-    <div
-      className={styles.heroCardSlot}
-      style={{
-        "--card-delay": card.delay,
-        "--card-rotate": card.rotate,
-        "--card-settle-x": `${card.finalLeft - startLeft}px`,
-        "--card-settle-y": `${card.finalTop - startTop}px`,
-        "--card-float-delay": card.floatDelay,
-        "--card-float-duration": card.floatDuration,
-        "--card-float-rise": card.floatRise,
-        "--card-float-dip": card.floatDip,
-        left: card.left,
-        top: card.top,
-        zIndex: 40 + index,
-      }}
-    >
-      <div className={styles.heroCardFloat}>
-        <div className={styles.heroCard}>
-          <Image
-            src={card.image}
-            alt=""
-            fill
-            sizes="280px"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            placeholder="empty"
-            className={styles.heroCardImage}
-            onLoad={() => onImageReady(index)}
-            onError={() => onImageReady(index)}
-          />
-          <div className={styles.heroCardShade} />
-          <div className={styles.heroCardSheen} />
-          <div className="relative flex h-full items-end p-6">
-            <span className="text-lg font-bold lg:ml-18 text-white/90">{card.label}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function HeroCards() {
-  const readyImages = useRef(new Set());
-  const [readyCount, setReadyCount] = useState(0);
-  const isReady = readyCount >= cards.length;
-
-  function handleImageReady(index) {
-    if (readyImages.current.has(index)) return;
-
-    readyImages.current.add(index);
-    setReadyCount(readyImages.current.size);
-  }
-
   return (
-    <div className={styles.heroCardsStage} data-ready={isReady ? "true" : "false"}>
-      {cards.map((card, index) => (
-        <StackingCard
-          key={card.label}
-          card={card}
-          index={index}
-          onImageReady={handleImageReady}
-        />
+    <div className="grid grid-cols-2 gap-3">
+      {plates.map((plate) => (
+        <figure
+          key={plate.caption}
+          className={`group overflow-hidden rounded-[2px] border border-white/[0.12] bg-[#121214] ${plate.className.split(" ")[0]}`}
+        >
+          <div className={`relative w-full overflow-hidden ${plate.className.split(" ").slice(1).join(" ")}`}>
+            <Image
+              src={plate.src}
+              alt={plate.alt}
+              fill
+              priority={plate.caption.startsWith("FIG. 01")}
+              sizes={plate.sizes}
+              className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+            />
+          </div>
+          <figcaption className="flex items-center justify-between border-t border-white/[0.08] px-3 py-2 font-mono text-[10px] tracking-[0.12em] text-[#9c978e]">
+            <span>{plate.caption}</span>
+            <Link
+              href="/work"
+              className="text-[#6f6b64] transition-colors duration-150 hover:text-[#f2efe9]"
+            >
+              VIEW
+            </Link>
+          </figcaption>
+        </figure>
       ))}
     </div>
   );
