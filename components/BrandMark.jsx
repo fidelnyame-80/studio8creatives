@@ -2,13 +2,13 @@ import Image from "next/image";
 import { images } from "@/constants/images";
 import { site } from "@/constants/site";
 
-export default function BrandMark({ compact = false }) {
+export default function BrandMark({ tone = "light" }) {
   if (images.logo) {
     return (
       <Image
         src={images.logo}
         alt={site.name}
-        width={compact ? 112 : 132}
+        width={128}
         height={32}
         className="h-7 w-auto object-contain"
         priority
@@ -16,17 +16,15 @@ export default function BrandMark({ compact = false }) {
     );
   }
 
+  const inkClass = tone === "dark" ? "text-[#080808]" : "text-[#edeae0]";
+
   return (
-    <span className="inline-flex items-baseline gap-1.5 select-none">
-      <span
-        className={`font-bold uppercase tracking-[-0.04em] text-[#f2efe9] ${
-          compact ? "text-base" : "text-lg"
-        }`}
-      >
-        Studio<span className="text-[#d9382e]">{site.wordmarkNumber}</span>
-      </span>
-      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9c978e]">
-        Creatives
+    <span
+      className={`inline-flex items-baseline text-[19px] font-black uppercase leading-none tracking-[-0.06em] select-none ${inkClass}`}
+    >
+      Studio
+      <span className="font-display text-[1.3em] font-normal italic leading-none tracking-[-0.02em] text-[#e12617]">
+        {site.wordmarkNumber}
       </span>
     </span>
   );

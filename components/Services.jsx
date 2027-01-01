@@ -1,64 +1,61 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { services } from "@/constants/services";
 
 export default function Services() {
   return (
     <section
       id="services"
-      className="bg-[#0b0b0c] px-6 py-24 text-[#f2efe9] lg:px-10 lg:py-28"
+      className="w-full bg-[#edeae0] px-5 py-20 text-[#080808] sm:px-8 sm:py-28 lg:px-12 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#d9382e]">
-              Services
-            </p>
-            <h2 className="mt-4 max-w-xl text-3xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]">
-              Four focused disciplines, delivered end to end.
-            </h2>
-          </div>
+      <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2 className="text-[clamp(2rem,4.5vw,3.5rem)] font-black uppercase leading-[0.95] tracking-[-0.045em]">
+          What we do
+        </h2>
+        <Link
+          href="/services"
+          className="w-fit border-b border-[#080808] pb-0.5 text-sm font-medium text-[#080808] transition-colors duration-150 hover:border-[#e12617] hover:text-[#e12617]"
+        >
+          Scope &amp; deliverables ↗
+        </Link>
+      </div>
 
-          <Link
-            href="/services"
-            className="inline-flex w-fit items-center gap-1.5 border-b border-white/[0.28] pb-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2efe9] transition-colors duration-150 hover:border-[#d9382e] hover:text-[#d9382e]"
-          >
-            Full scope & deliverables
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="divide-y divide-white/[0.12] border-y border-white/[0.12]">
-          {services.map((service) => (
+      <div className="divide-y divide-[#080808]/20 border-y border-[#080808]/20">
+        {services.map((service, idx) => {
+          const isItalic = idx % 2 === 1;
+          return (
             <Link
               key={service.slug}
               href={`/services#${service.slug}`}
-              className="group grid gap-4 py-8 transition-colors duration-150 hover:bg-[#121214] md:grid-cols-12 md:items-baseline md:gap-8 md:px-4"
+              className="group grid gap-4 py-8 transition-colors duration-150 hover:text-[#e12617] sm:py-10 lg:grid-cols-12 lg:items-baseline lg:gap-8"
             >
-              <span className="font-mono text-xs tabular-nums text-[#6f6b64] md:col-span-1">
+              <span className="font-display text-2xl italic text-[#080808]/40 tabular-nums transition-colors duration-150 group-hover:text-[#e12617] lg:col-span-1">
                 {service.index}
               </span>
 
-              <h3 className="text-2xl font-medium tracking-[-0.025em] text-[#f2efe9] md:col-span-4">
+              <h3
+                className={`text-[clamp(2.2rem,5.8vw,5.25rem)] leading-[0.92] tracking-[-0.04em] transition-transform duration-200 ease-out group-hover:translate-x-2 lg:col-span-7 ${
+                  isItalic
+                    ? "font-display font-normal italic tracking-[-0.02em]"
+                    : "font-black uppercase tracking-[-0.05em]"
+                }`}
+              >
                 {service.title}
               </h3>
 
-              <p className="max-w-lg text-[15px] leading-[1.6] text-[#9c978e] md:col-span-5">
-                {service.summary}
-              </p>
-
-              <div className="flex items-center justify-between gap-4 md:col-span-2 md:justify-end">
-                <span className="font-mono text-[11px] tabular-nums uppercase tracking-[0.1em] text-[#6f6b64]">
-                  {service.timeline}
-                </span>
-                <ArrowUpRight
-                  className="h-4 w-4 text-[#9c978e] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d9382e]"
+              <div className="flex items-end justify-between gap-6 lg:col-span-4">
+                <p className="max-w-xs text-sm leading-[1.5] text-[#55524b] transition-colors duration-150 group-hover:text-[#080808]">
+                  {service.summary}
+                </p>
+                <span
                   aria-hidden="true"
-                />
+                  className="shrink-0 text-3xl leading-none text-[#080808] transition-colors duration-150 group-hover:text-[#e12617]"
+                >
+                  ↗
+                </span>
               </div>
             </Link>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );

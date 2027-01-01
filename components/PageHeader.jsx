@@ -1,25 +1,23 @@
-export default function PageHeader({ eyebrow, title, description, meta }) {
+export default function PageHeader({ title, italicWord, description }) {
   return (
-    <section className="border-b border-white/[0.12] bg-[#0b0b0c] px-6 pb-14 pt-16 text-[#f2efe9] lg:px-10 lg:pb-16 lg:pt-24">
-      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#d9382e]">
-            {eyebrow}
-          </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.06] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-            {title}
-          </h1>
-          {description && (
-            <p className="mt-6 max-w-2xl text-base leading-[1.65] text-[#9c978e] sm:text-[17px]">
-              {description}
-            </p>
+    <section className="w-full border-b border-[#edeae0]/20 bg-[#080808] px-5 pb-12 pt-14 text-[#edeae0] sm:px-8 sm:pb-16 sm:pt-20 lg:px-12 lg:pt-24">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <h1 className="text-[clamp(3rem,9.5vw,7.5rem)] font-black uppercase leading-[0.86] tracking-[-0.055em] lg:col-span-8">
+          {title}
+          {italicWord && (
+            <>
+              {" "}
+              <span className="font-display font-normal normal-case italic tracking-[-0.025em] text-[#e12617]">
+                {italicWord}
+              </span>
+            </>
           )}
-        </div>
+        </h1>
 
-        {meta && (
-          <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6f6b64] lg:col-span-4 lg:text-right">
-            {meta}
-          </div>
+        {description && (
+          <p className="max-w-sm text-sm leading-[1.6] text-[#edeae0]/70 sm:text-[15px] lg:col-span-4 lg:justify-self-end">
+            {description}
+          </p>
         )}
       </div>
     </section>

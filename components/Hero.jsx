@@ -1,54 +1,75 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import HeroCards from "./heroCards";
-import { site, whatsappHref } from "@/constants/site";
+import { images } from "@/constants/images";
+import { whatsappHref } from "@/constants/site";
 
 export default function Hero() {
   return (
-    <section className="bg-[#0b0b0c] px-6 pb-16 pt-12 text-[#f2efe9] lg:px-10 lg:pb-24 lg:pt-20">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-14">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9c978e]">
-              {site.location} · Est.{" "}
-              <span className="tabular-nums">{site.founded}</span>
-            </p>
+    <section className="relative flex min-h-[calc(100svh-3.5rem)] w-full flex-col justify-between overflow-hidden bg-[#080808] text-[#edeae0]">
+      {/* Monumental cropped numeral anchoring the poster grid */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -right-6 select-none font-display text-[26rem] italic leading-[0.72] tracking-[-0.06em] text-[#e12617] sm:-bottom-32 sm:-right-10 sm:text-[38rem] lg:-bottom-40 lg:-right-8 lg:text-[48rem]"
+      >
+        8
+      </span>
 
-            <h1 className="mt-6 max-w-2xl text-[2.75rem] font-medium leading-[1.04] tracking-[-0.035em] text-[#f2efe9] sm:text-6xl lg:text-[4.25rem]">
-              Websites, brand identities, and interfaces built with restraint.
-            </h1>
+      <div className="relative z-10 grid flex-1 items-start gap-10 px-5 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pt-16">
+        <div className="lg:col-span-8">
+          <h1 className="text-[clamp(3.35rem,12.5vw,10.5rem)] font-black uppercase leading-[0.86] tracking-[-0.055em] text-[#edeae0]">
+            Studio
+            <br />
+            <span className="font-display font-normal normal-case italic tracking-[-0.025em] text-[#edeae0]">
+              shapes
+            </span>{" "}
+            <span className="block sm:inline">brands</span>
+            <br />
+            <span className="font-display font-normal normal-case italic tracking-[-0.025em] text-[#edeae0]">
+              &amp; the
+            </span>{" "}
+            web.
+          </h1>
+        </div>
 
-            <p className="mt-7 max-w-xl text-base leading-[1.65] text-[#9c978e] sm:text-[17px]">
-              Studio8 Creatives is an independent design and front-end studio
-              in Accra. We work directly with founders and teams to plan,
-              design, and ship clear websites, graphic systems, and product
-              interfaces.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-2.5 rounded-[2px] bg-[#d9382e] px-6 py-3.5 text-sm font-medium tracking-[0.01em] text-[#f2efe9] transition-colors duration-150 hover:bg-[#c12e25]"
-              >
-                Selected work
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-
-              <a
-                href={whatsappHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-white/[0.2] px-6 py-3.5 text-sm font-medium text-[#f2efe9] transition-colors duration-150 hover:border-white/[0.45]"
-              >
-                Start on WhatsApp
-                <ArrowUpRight className="h-4 w-4 text-[#9c978e]" aria-hidden="true" />
-              </a>
+        {/* Raw unframed editorial plate overlapping the lower right poster plane */}
+        <div className="relative w-full max-w-xs sm:max-w-sm lg:col-span-4 lg:mt-16 lg:max-w-none lg:justify-self-end">
+          <Link href="/work/perfumegal-storefront" className="group block">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#111111]">
+              <Image
+                src={images.about}
+                alt="Architectural portrait artwork by Studio8 Creatives"
+                fill
+                priority
+                sizes="(min-width: 1024px) 30vw, 75vw"
+                className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
             </div>
-          </div>
+          </Link>
+        </div>
+      </div>
 
-          <div className="lg:col-span-5">
-            <HeroCards />
-          </div>
+      {/* Bottom baseline bar — stark typographic links, zero pill/box clutter */}
+      <div className="relative z-10 mt-14 flex flex-col gap-6 border-t border-[#edeae0]/20 bg-[#080808]/85 px-5 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-8 lg:px-12">
+        <p className="max-w-xs text-sm leading-[1.5] text-[#edeae0]/80 sm:text-[15px]">
+          Websites, visual identities, graphic systems, and product interfaces.
+          Independent from Accra.
+        </p>
+
+        <div className="flex items-baseline gap-8">
+          <Link
+            href="/work"
+            className="border-b-2 border-[#edeae0] pb-1 text-2xl font-bold tracking-[-0.03em] text-[#edeae0] transition-colors duration-150 hover:border-[#e12617] hover:text-[#e12617] sm:text-3xl"
+          >
+            Work ↘
+          </Link>
+          <a
+            href={whatsappHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-b-2 border-[#e12617] pb-1 text-2xl font-display italic text-[#edeae0] transition-colors duration-150 hover:text-[#e12617] sm:text-3xl"
+          >
+            WhatsApp ↗
+          </a>
         </div>
       </div>
     </section>

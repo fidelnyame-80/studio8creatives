@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { projectCategories, projects } from "@/constants/projects";
 
 export default function Portfolio() {
@@ -17,32 +16,20 @@ export default function Portfolio() {
   return (
     <section
       id="work"
-      className="border-t border-white/[0.12] bg-[#0b0b0c] px-6 py-24 text-[#f2efe9] lg:px-10 lg:py-28"
+      className="w-full bg-[#080808] px-5 py-20 text-[#edeae0] sm:px-8 sm:py-28 lg:px-12 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#d9382e]">
-              Selected Work
-            </p>
-            <h2 className="mt-4 max-w-xl text-3xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]">
-              Recent sites, brand systems, and interfaces.
-            </h2>
-          </div>
-
-          <Link
-            href="/work"
-            className="inline-flex w-fit items-center gap-1.5 border-b border-white/[0.28] pb-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2efe9] transition-colors duration-150 hover:border-[#d9382e] hover:text-[#d9382e]"
-          >
-            View full archive ({projects.length})
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
+      <div className="flex flex-col gap-8 border-b border-[#edeae0]/20 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <h2 className="text-[clamp(2.75rem,7vw,6rem)] font-black uppercase leading-[0.88] tracking-[-0.05em]">
+          Selected{" "}
+          <span className="font-display font-normal normal-case italic tracking-[-0.02em] text-[#e12617]">
+            work
+          </span>
+        </h2>
 
         <div
           role="tablist"
           aria-label="Filter projects by discipline"
-          className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-b border-white/[0.12]"
+          className="flex flex-wrap items-baseline gap-x-6 gap-y-2"
         >
           {projectCategories.map((category) => {
             const active = activeCategory === category;
@@ -53,10 +40,10 @@ export default function Portfolio() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCategory(category)}
-                className={`-mb-px border-b-2 pb-3 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-150 ${
+                className={`pb-0.5 text-sm font-medium transition-colors duration-150 ${
                   active
-                    ? "border-[#d9382e] text-[#f2efe9]"
-                    : "border-transparent text-[#6f6b64] hover:text-[#f2efe9]"
+                    ? "border-b-2 border-[#e12617] text-[#edeae0]"
+                    : "text-[#edeae0]/50 hover:text-[#edeae0]"
                 }`}
               >
                 {category}
@@ -64,61 +51,72 @@ export default function Portfolio() {
             );
           })}
         </div>
+      </div>
 
-        <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-12">
-          {visibleProjects.map((project, idx) => {
-            const isLead = activeCategory === "All" && idx === 0;
-            const colClass = isLead ? "md:col-span-12" : "md:col-span-6";
-            const aspectClass = isLead
-              ? "aspect-[16/9] lg:aspect-[21/10]"
-              : "aspect-[16/10]";
+      {/* Deliberately asymmetric gallery wall with staggered aspect ratios */}
+      <div className="mt-12 grid gap-x-8 gap-y-16 lg:grid-cols-12 lg:gap-y-24">
+        {visibleProjects.map((project, idx) => {
+          const pattern = activeCategory === "All" ? idx % 3 : idx % 2;
+          const isWide = activeCategory === "All" && pattern === 0;
+          const isOffsetRight = activeCategory === "All" && pattern === 2;
 
-            return (
-              <article key={project.slug} className={`group ${colClass}`}>
-                <Link href={`/work/${project.slug}`} className="block">
-                  <div
-                    className={`relative w-full overflow-hidden rounded-[2px] border border-white/[0.12] bg-[#121214] ${aspectClass}`}
-                  >
-                    <Image
-                      src={project.image}
-                      alt={project.alt}
-                      fill
-                      sizes={
-                        isLead
-                          ? "(min-width: 768px) 92vw, 100vw"
-                          : "(min-width: 768px) 46vw, 100vw"
-                      }
-                      className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.015]"
-                    />
+          const colClass = isWide
+            ? "lg:col-span-10"
+            : isOffsetRight
+              ? "lg:col-span-5 lg:col-start-8 lg:mt-24"
+              : "lg:col-span-6";
+
+          const aspectClass = isWide
+            ? "aspect-[16/9]"
+            : isOffsetRight
+              ? "aspect-[4/5]"
+              : "aspect-[4/3]";
+
+          return (
+            <article key={project.slug} className={`group ${colClass}`}>
+              <Link href={`/work/${project.slug}`} className="block">
+                <div
+                  className={`relative w-full overflow-hidden bg-[#111111] ${aspectClass}`}
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.alt}
+                    fill
+                    sizes={
+                      isWide
+                        ? "(min-width: 1024px) 84vw, 100vw"
+                        : "(min-width: 1024px) 48vw, 100vw"
+                    }
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+
+                <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-[#edeae0]/15 pb-4">
+                  <div className="min-w-0">
+                    <h3 className="text-2xl font-bold leading-tight tracking-[-0.03em] text-[#edeae0] transition-colors duration-150 group-hover:text-[#e12617] sm:text-3xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-[#edeae0]/60">
+                      {project.category}
+                    </p>
                   </div>
+                  <span className="shrink-0 font-display text-2xl italic leading-none text-[#edeae0]/50 tabular-nums transition-colors duration-150 group-hover:text-[#e12617]">
+                    {project.year}
+                  </span>
+                </div>
+              </Link>
+            </article>
+          );
+        })}
+      </div>
 
-                  <div className="mt-4 flex flex-col gap-3 border-b border-white/[0.1] pb-5 sm:flex-row sm:items-baseline sm:justify-between">
-                    <div>
-                      <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#6f6b64]">
-                        <span className="tabular-nums">{project.index}</span>
-                        <span>·</span>
-                        <span>{project.category}</span>
-                        <span>·</span>
-                        <span className="tabular-nums">{project.year}</span>
-                      </div>
-                      <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-[#f2efe9] transition-colors duration-150 group-hover:text-[#d9382e]">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1.5 max-w-2xl text-sm leading-[1.6] text-[#9c978e]">
-                        {project.summary}
-                      </p>
-                    </div>
-
-                    <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#9c978e] transition-colors duration-150 group-hover:text-[#f2efe9]">
-                      Case study
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              </article>
-            );
-          })}
-        </div>
+      <div className="mt-20 flex justify-end border-t border-[#edeae0]/20 pt-6">
+        <Link
+          href="/work"
+          className="border-b-2 border-[#edeae0] pb-1 text-2xl font-display italic text-[#edeae0] transition-colors duration-150 hover:border-[#e12617] hover:text-[#e12617] sm:text-3xl"
+        >
+          Full archive ({projects.length}) ↘
+        </Link>
       </div>
     </section>
   );

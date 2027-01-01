@@ -4,52 +4,48 @@ export default function Process() {
   return (
     <section
       id="process"
-      className="border-t border-white/[0.12] bg-[#121214] px-6 py-24 text-[#f2efe9] lg:px-10 lg:py-28"
+      className="w-full bg-[#080808] px-5 py-20 text-[#edeae0] sm:px-8 sm:py-28 lg:px-12 lg:py-32"
     >
-      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#d9382e]">
-            Process
-          </p>
-          <h2 className="mt-4 text-3xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-4xl">
-            How a project moves from brief to launch.
-          </h2>
-          <p className="mt-5 max-w-sm text-[15px] leading-[1.65] text-[#9c978e]">
-            Fixed weekly milestones keep scope honest and reviews quick. Most
-            websites and brand identities ship in three to six weeks.
-          </p>
-        </div>
-
-        <ol className="divide-y divide-white/[0.12] border-y border-white/[0.12] lg:col-span-8">
-          {processSteps.map((step) => (
-            <li
-              key={step.index}
-              className="grid gap-4 py-8 sm:grid-cols-12 sm:gap-6"
-            >
-              <div className="flex items-baseline gap-3 sm:col-span-3 sm:flex-col sm:gap-1">
-                <span className="font-mono text-xs tabular-nums text-[#d9382e]">
-                  {step.index}
-                </span>
-                <span className="font-mono text-[11px] uppercase tabular-nums tracking-[0.1em] text-[#6f6b64]">
-                  {step.timing}
-                </span>
-              </div>
-
-              <div className="sm:col-span-9">
-                <h3 className="text-xl font-medium tracking-[-0.02em] text-[#f2efe9]">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 max-w-xl text-[15px] leading-[1.65] text-[#9c978e]">
-                  {step.description}
-                </p>
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.1em] text-[#6f6b64]">
-                  Deliverable: <span className="text-[#f2efe9]/80">{step.output}</span>
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+      <div className="mb-14 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-black uppercase leading-[0.88] tracking-[-0.05em]">
+          Four{" "}
+          <span className="font-display font-normal normal-case italic tracking-[-0.02em] text-[#e12617]">
+            weeks
+          </span>{" "}
+          to six.
+        </h2>
+        <p className="max-w-sm text-sm leading-[1.55] text-[#edeae0]/65">
+          Weekly drops. Written scope on day one. You speak straight to the
+          designers and engineers shipping the files.
+        </p>
       </div>
+
+      <ol className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {processSteps.map((step, idx) => (
+          <li
+            key={step.index}
+            className={`relative border-t border-[#edeae0]/25 pt-6 ${
+              idx % 2 === 1 ? "lg:mt-14" : ""
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="stroke-numeral block font-display text-[5.5rem] italic leading-[0.82] tabular-nums"
+            >
+              {idx + 1}
+            </span>
+            <h3 className="mt-5 text-2xl font-bold tracking-[-0.03em] text-[#edeae0]">
+              {step.title}
+            </h3>
+            <p className="mt-1 text-xs font-medium uppercase tracking-[0.06em] text-[#e12617] tabular-nums">
+              {step.timing}
+            </p>
+            <p className="mt-4 text-sm leading-[1.6] text-[#edeae0]/65">
+              {step.description}
+            </p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
