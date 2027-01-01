@@ -7,57 +7,67 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto w-full bg-[#080808] px-5 py-14 text-[#edeae0] sm:px-8 lg:px-12">
-      <div className="grid gap-10 border-b border-[#edeae0]/15 pb-12 md:grid-cols-12">
+    <footer className="mt-auto w-full bg-[#0a0a0a] px-5 py-16 text-[#ece7dc] sm:px-8 lg:px-12">
+      <div className="grid gap-10 border-b border-[#ece7dc]/15 pb-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <Link href="/" aria-label={`${site.name} home`}>
             <BrandMark />
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-[1.55] text-[#edeae0]/60">
+          <p className="mt-4 max-w-xs text-sm leading-[1.6] text-[#ece7dc]/60">
             {site.location} · {site.timezone}
           </p>
           <a
             href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-block border-b border-[#e12617] pb-0.5 text-sm font-medium tabular-nums text-[#edeae0] transition-colors duration-150 hover:text-[#e12617]"
+            className="mt-3 inline-block border-b border-[#e11d13] pb-0.5 text-sm font-medium tabular-nums text-[#ece7dc] transition-colors duration-150 hover:text-[#e11d13]"
           >
             {site.whatsappNumber}
           </a>
         </div>
 
-        <ul className="space-y-2.5 text-sm md:col-span-3">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className="text-[#edeae0]/70 transition-colors duration-150 hover:text-[#edeae0]"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="md:col-span-3">
+          <p className="mb-3 font-condensed text-xs font-bold uppercase tracking-[0.1em] text-[#ece7dc]/40">
+            Navigation
+          </p>
+          <ul className="space-y-2.5 text-sm">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-[#ece7dc]/70 transition-colors duration-150 hover:text-[#ece7dc]"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        <ul className="space-y-2.5 text-sm md:col-span-4">
-          {services.map((service) => (
-            <li key={service.slug}>
-              <Link
-                href={`/services#${service.slug}`}
-                className="text-[#edeae0]/70 transition-colors duration-150 hover:text-[#edeae0]"
-              >
-                {service.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="md:col-span-4">
+          <p className="mb-3 font-condensed text-xs font-bold uppercase tracking-[0.1em] text-[#ece7dc]/40">
+            Deliverables
+          </p>
+          <ul className="space-y-2.5 text-sm">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  href={`/services#${service.slug}`}
+                  className="text-[#ece7dc]/70 transition-colors duration-150 hover:text-[#ece7dc]"
+                >
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
-      <div className="mt-6 flex flex-col gap-2 text-xs text-[#edeae0]/45 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-col gap-2 text-xs text-[#ece7dc]/45 sm:flex-row sm:items-center sm:justify-between">
         <p>
           © <span className="tabular-nums">{year}</span> {site.name}
         </p>
-        <p>Accra design &amp; web studio</p>
+        <p>{site.location}</p>
       </div>
     </footer>
   );
