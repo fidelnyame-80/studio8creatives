@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EASE_CURTAIN, EASE_ENTRANCE, ensureGsapPlugins, gsap, prefersReducedMotion } from "@/lib/gsap";
+import {
+  EASE_CURTAIN,
+  EASE_ENTRANCE,
+  ensureGsapPlugins,
+  gsap,
+  prefersReducedMotion,
+  ScrollTrigger,
+} from "@/lib/gsap";
 
 const STORAGE_KEY = "s8_intro_seen";
 
@@ -13,16 +20,10 @@ export default function Preloader() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-
-    const alreadySeen = sessionStorage.getItem(STORAGE_KEY) === "1";
-    if (alreadySeen || prefersReducedMotion()) {
-      window.__s8IntroDone = true;
-      window.dispatchEvent(new Event("s8:intro-done"));
+    if (sessionStorage.getItem(STORAGE_KEY) === "1" || prefersReducedMotion()) {
       return;
     }
-
     setVisible(true);
-    window.__s8IntroDone = false;
   }, []);
 
   useEffect(() => {
@@ -31,15 +32,13 @@ export default function Preloader() {
 
     const finish = () => {
       sessionStorage.setItem(STORAGE_KEY, "1");
-      window.__s8IntroDone = true;
-      window.dispatchEvent(new Event("s8:intro-done"));
       window.__s8Lenis?.start();
+      ScrollTrigger.refresh();
       setVisible(false);
     };
 
     window.__s8Lenis?.stop();
-
-    const safetyTimer = setTimeout(finish, 2600);
+    const safetyTimer = setTimeout(finish, 1800);
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -52,23 +51,23 @@ export default function Preloader() {
       tl.fromTo(
         markRef.current,
         { yPercent: 110, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.48, ease: EASE_ENTRANCE }
+        { yPercent: 0, opacity: 1, duration: 0.4, ease: EASE_ENTRANCE }
       )
         .fromTo(
           lineRef.current,
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.55, ease: EASE_CURTAIN },
-          "-=0.22"
+          { scaleX: 1, duration: 0.45, ease: EASE_CURTAIN },
+          "-=0.18"
         )
         .to(
           markRef.current,
-          { yPercent: -100, opacity: 0, duration: 0.34, ease: EASE_CURTAIN },
-          "+=0.06"
+          { yPercent: -100, opacity: 0, duration: 0.28, ease: EASE_CURTAIN },
+          "+=0.05"
         )
         .to(
           rootRef.current,
-          { yPercent: -100, duration: 0.62, ease: EASE_CURTAIN },
-          "-=0.18"
+          { yPercent: -100, duration: 0.55, ease: EASE_CURTAIN },
+          "-=0.15"
         );
     }, rootRef);
 

@@ -24,47 +24,26 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    if (!sectionRef.current) return undefined;
+    if (!sectionRef.current || prefersReducedMotion()) return undefined;
     ensureGsapPlugins();
 
-    if (prefersReducedMotion()) {
-      gsap.set("[data-hero-line]", { yPercent: 0, opacity: 1 });
-      return undefined;
-    }
-
     const ctx = gsap.context(() => {
-      const revealHero = () => {
-        gsap.fromTo(
-          "[data-hero-line]",
-          { yPercent: 112, opacity: 0 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.95,
-            stagger: 0.085,
-            ease: EASE_ENTRANCE,
-            clearProps: "transform",
-          }
-        );
+      // Masked slide-up entrance — never traps text at opacity: 0
+      gsap.from("[data-hero-line]", {
+        yPercent: 105,
+        duration: 0.92,
+        stagger: 0.085,
+        delay: 0.08,
+        ease: EASE_ENTRANCE,
+        clearProps: "transform",
+      });
 
-        gsap.fromTo(
-          mediaRef.current,
-          { scale: 1.1, opacity: 0.45 },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: 1.25,
-            ease: EASE_ENTRANCE,
-          }
-        );
-      };
-
-      if (window.__s8IntroDone === false) {
-        gsap.set("[data-hero-line]", { yPercent: 112, opacity: 0 });
-        window.addEventListener("s8:intro-done", revealHero, { once: true });
-      } else {
-        revealHero();
-      }
+      gsap.from(mediaRef.current, {
+        scale: 1.09,
+        duration: 1.25,
+        ease: EASE_ENTRANCE,
+        clearProps: "transform",
+      });
 
       // Scrubbed parallax + depth scale on the hero editorial visual
       gsap.to(imgWrapRef.current, {
@@ -102,10 +81,11 @@ export default function Hero() {
             sizes="(min-width: 1024px) 58vw, 100vw"
             className="object-cover object-top brightness-[0.68] contrast-[1.12] saturate-[0.22]"
           />
-          {/* Subtle dark edge scrim strictly for headline legibility */}
-          <div className="absolute inset-0 bg-[#0a0a0a]/42 lg:bg-transparent" />
-          <div className="absolute inset-y-0 left-0 hidden w-48 bg-gradient-to-r from-[#0a0a0a] to-transparent lg:block" />
-          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0a0a0a] to-transparent" />
+          {/* Legibility scrims for fixed header + headline */}
+          <div className="absolute inset-0 bg-[#0a0a0a]/48 lg:bg-[#0a0a0a]/12" />
+          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#0a0a0a]/88 via-[#0a0a0a]/45 to-transparent" />
+          <div className="absolute inset-y-0 left-0 hidden w-56 bg-gradient-to-r from-[#0a0a0a] to-transparent lg:block" />
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0a0a0a] to-transparent" />
         </div>
       </div>
 
