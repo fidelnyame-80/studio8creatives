@@ -3,19 +3,25 @@ import Hero from "@/components/Hero";
 import TechLogoStrip from "@/components/TechLogoStrip";
 import Services from "@/components/Services";
 import Portfolio from "@/components/Portfolio";
+import Process from "@/components/Process";
 import About from "@/components/About";
+import ContactCTA from "@/components/ContactCTA";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#050914]">
+    <div className="flex min-h-screen flex-col bg-[#0b0b0c]">
       <Navbar />
-      <Hero />
-      <TechLogoStrip />
-      <Services />
-      <Portfolio />
-      <About />
+      <main className="flex-1">
+        <Hero />
+        <TechLogoStrip />
+        <Services />
+        <Portfolio />
+        <Process />
+        <About />
+        <ContactCTA />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }
